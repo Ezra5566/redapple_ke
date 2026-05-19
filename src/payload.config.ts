@@ -34,6 +34,7 @@ import { Footer } from "./globals/Footer/config";
 import { Header } from "./globals/Header/config";
 import { plugins } from "./plugins";
 import { getServerSideURL } from "./utilities/getURL";
+import { Settings } from "./globals/config";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -64,12 +65,12 @@ export default buildConfig({
       icons: [
         {
           type: "image/svg+xml",
-          url: "/favicon.svg",
+          url: "/favicon1.svg",
           rel: "icon",
         },
       ],
       title: "Admin Panel",
-      titleSuffix: "| Mandala SH",
+      titleSuffix: "| REDAPPLE KE",
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -129,6 +130,7 @@ export default buildConfig({
   globals: [
     Header,
     Footer,
+    Settings,
     EmailMessages,
     ShopSettings,
     ShopLayout,
@@ -138,9 +140,7 @@ export default buildConfig({
     Paywalls,
     Fulfilment,
   ],
-  plugins: [
-  ...plugins,
-],
+  plugins: [...plugins],
   secret: process.env.PAYLOAD_SECRET,
   sharp,
   typescript: {
